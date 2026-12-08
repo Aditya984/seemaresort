@@ -1347,6 +1347,24 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 .event-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 button.btn-primary{border:0;font-family:inherit}
 @media(max-width:600px){.event-cta>*{flex:1 1 100%}}
+
+/* VIDEO START: click-to-play wedding video */
+.video-wrap{max-width:960px;margin-inline:auto;margin-top:clamp(36px,5vw,52px)}
+.video-wrap h3{margin-bottom:8px;color:var(--forest-deep)}
+.video-wrap .video-lede{margin-bottom:20px;max-width:62ch;color:var(--ink-soft)}
+.video-card{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--forest-deep);box-shadow:var(--shadow-lg)}
+.video-card--vertical{aspect-ratio:9/16;max-width:380px;margin-inline:auto}
+.video-card iframe,.video-card video,.video-poster{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--forest-deep)}
+.video-poster{display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;background-size:cover;background-position:center;background-repeat:no-repeat;font-family:inherit}
+.video-poster::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,61,27,.10),rgba(7,61,27,.55));transition:opacity var(--t)}
+.video-poster:hover::before{opacity:.8}
+.video-play{position:relative;display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:var(--gold);color:var(--forest-deep);box-shadow:var(--shadow-lg);transition:transform .3s var(--ease),background var(--t)}
+.video-play svg{width:34px;height:34px;margin-left:5px}
+.video-poster:hover .video-play{transform:scale(1.08);background:var(--gold-dark)}
+.video-poster:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.video-label{position:absolute;left:18px;bottom:16px;right:18px;z-index:1;color:#fff;font-weight:700;text-align:left;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+@media(max-width:600px){.video-play{width:68px;height:68px}.video-play svg{width:28px;height:28px}}
+/* VIDEO END */
 </style>
 </head>
 <body>
@@ -1811,6 +1829,14 @@ button.btn-primary{border:0;font-family:inherit}
         <li>Dormitories, rooms and group meals</li>
       </ul>
     </div>
+  </div>
+  <div class="wrap video-wrap" data-video-section hidden>
+    <h3>See weddings at Seema&rsquo;s Resort</h3>
+    <p class="video-lede">Take a look at our lawns, d&eacute;cor and set-ups before you plan your date.</p>
+    <!-- VIDEO: paste ONE value below. YouTube: the 11-character ID from youtu.be/XXXXXXXXXXX.
+         Google Drive: the file ID from drive.google.com/file/d/FILE_ID/view. MP4 in repo: images/wedding-video.mp4.
+         Leave all empty and this whole block stays hidden. Add class video-card--vertical for Reels/Shorts. -->
+    <div class="video-card" data-yt="tyd_yRPAUu4" data-drive="" data-mp4="" data-poster="" data-title="Wedding at Seema's Resort, Neral"></div>
   </div>
   <div class="wrap event-cta">
     <button type="button" class="btn-primary" data-tf-popup="hsGlZvQ7" data-tf-opacity="100" data-tf-size="100" data-tf-iframe-props="title=Seema's Resort Event Enquiry" data-tf-medium="snippet">Plan Your Event / Request Quote</button>
@@ -2389,6 +2415,74 @@ button.btn-primary{border:0;font-family:inherit}
   $('#revClose').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Weddings and events at Seema's Resort, Neral",
+  "description": "Video of weddings and events at Seema's Resort & Restaurant on the Neral-Karjat Highway, Neral, Maharashtra: lawns, decor and set-ups.",
+  "thumbnailUrl": [
+    "https://i.ytimg.com/vi/tyd_yRPAUu4/hqdefault.jpg"
+  ],
+  "uploadDate": "2026-12-08",
+  "embedUrl": "https://www.youtube.com/embed/tyd_yRPAUu4",
+  "contentUrl": "https://www.youtube.com/watch?v=tyd_yRPAUu4"
+}
+</script>
+<script>
+/* VIDEO START */
+(function(){
+  var cards=document.querySelectorAll('.video-card');
+  var PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  for(var i=0;i<cards.length;i++){(function(card){
+    var yt=(card.getAttribute('data-yt')||'').trim();
+    var drive=(card.getAttribute('data-drive')||'').trim();
+    var mp4=(card.getAttribute('data-mp4')||'').trim();
+    var poster=(card.getAttribute('data-poster')||'').trim();
+    var title=card.getAttribute('data-title')||'Video';
+    var holder=card.closest('[data-video-section]');
+    var kind='',src='';
+    if(/^[\w-]{11}$/.test(yt)){kind='iframe';src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';if(!poster)poster='https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg';}
+    else if(/^[\w-]{20,}$/.test(drive)){kind='iframe';src='https://drive.google.com/file/d/'+drive+'/preview';}
+    else if(/^[\w\/.-]+\.(mp4|webm)$/i.test(mp4)){kind='video';src=mp4;}
+    if(!kind){if(holder)holder.hidden=true;return;}
+    if(holder)holder.hidden=false;
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='video-poster';
+    btn.setAttribute('aria-label','Play video: '+title);
+    if(poster)btn.style.backgroundImage='url("'+poster.replace(/"/g,'%22')+'")';
+    btn.innerHTML='<span class="video-play">'+PLAY+'</span><span class="video-label"></span>';
+    btn.querySelector('.video-label').textContent=title;
+    var started=false;
+    function start(muted,userClicked){
+      if(started)return;started=true;
+      var el;
+      if(kind==='iframe'){
+        el=document.createElement('iframe');el.src=src+(muted&&yt?'&mute=1':'');el.title=title;
+        el.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+        el.setAttribute('allowfullscreen','');el.referrerPolicy='strict-origin-when-cross-origin';
+      }else{
+        el=document.createElement('video');el.src=src;el.controls=true;el.autoplay=true;
+        el.muted=!!muted;el.playsInline=true;el.preload='metadata';el.setAttribute('aria-label',title);
+        if(poster)el.poster=poster;
+      }
+      card.replaceChild(el,btn);
+      if(userClicked&&el.focus)el.focus();
+    }
+    btn.addEventListener('click',function(){start(false,true);});
+    /* Auto-play (muted, as browsers require) when the video scrolls into view */
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if((yt&&kind==='iframe'||kind==='video')&&!calm&&'IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(entries){
+        for(var k=0;k<entries.length;k++){if(entries[k].isIntersecting){start(true,false);io.disconnect();break;}}
+      },{threshold:0.5});
+      io.observe(card);
+    }
+    card.appendChild(btn);
+  })(cards[i]);}
+})();
+/* VIDEO END */
 </script>
 <script src="https://embed.typeform.com/next/embed.js" async></script>
 </body>
